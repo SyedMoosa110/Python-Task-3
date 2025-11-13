@@ -1,0 +1,50 @@
+{
+  "projectName": "Product Inventory System",
+  "version": "1.0.0",
+  "description": "A JavaScript-based product inventory management system using OOP principles with class inheritance and method overriding",
+  "author": "Developer",
+  "license": "MIT",
+  "keywords": [
+    "OOP",
+    "JavaScript",
+    "Classes",
+    "Inheritance",
+    "Product Management",
+    "Inventory System"
+  ],
+  "features": {
+    "baseClass": "Product",
+    "subclasses": [
+      "ElectronicProduct",
+      "GroceryProduct"
+    ],
+    "methods": [
+      "getDetails()"
+    ]
+  },
+  "products": {
+    "stationery": [
+      "Pen",
+      "Notebook"
+    ],
+    "electronics": [
+      "Laptop",
+      "Phone"
+    ],
+    "grocery": [
+      "Milk",
+      "Rice"
+    ]
+  },
+  "files": {
+    "html": "index.html",
+    "javascript": "script.js",
+    "css": "style.css",
+    "config": "setting.json"
+  },
+  "settings": {
+    "displayFormat": "console and DOM",
+    "currencySymbol": "$",
+    "dateFormat": "YYYY-MM-DD"
+  }
+}

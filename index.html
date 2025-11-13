@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Inventory System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📦 Product Inventory System</h1>
+            <p class="subtitle">Manage your products efficiently with OOP principles</p>
+        </header>
+
+        <!-- Statistics Section -->
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <p id="product-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Value</h3>
+                <p id="total-value">$0.00</p>
+            </div>
+        </section>
+
+        <!-- Control Panel -->
+        <section class="controls">
+            <!-- Search Bar -->
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="🔍 Search products..." onkeyup="searchProducts()">
+            </div>
+
+            <!-- Category Filter -->
+            <div class="category-section">
+                <label>Filter by Category:</label>
+                <div id="category-buttons" class="category-buttons"></div>
+            </div>
+
+            <!-- Sort Options -->
+            <div class="sort-section">
+                <label for="sort-select">Sort by:</label>
+                <select id="sort-select" onchange="sortProducts()">
+                    <option value="">Default</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="price-asc">Price (Low to High)</option>
+                    <option value="price-desc">Price (High to Low)</option>
+                </select>
+            </div>
+
+            <!-- Add Product Button -->
+            <button class="btn-primary" onclick="toggleAddForm()">➕ Add New Product</button>
+        </section>
+
+        <!-- Add Product Form -->
+        <section id="add-product-form" class="add-product-form" style="display: none;">
+            <h2>Add New Product</h2>
+            <form onsubmit="event.preventDefault(); addNewProduct();">
+                <div class="form-group">
+                    <label for="product-name">Product Name *</label>
+                    <input type="text" id="product-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-price">Price *</label>
+                    <input type="number" id="product-price" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-category">Category *</label>
+                    <select id="product-category" required>
+                        <option value="Stationery">Stationery</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Grocery">Grocery</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-warranty">Warranty (Electronics only)</label>
+                    <input type="text" id="product-warranty" placeholder="e.g., 2 years">
+                </div>
+
+                <div class="form-group">
+                    <label for="product-expiry">Expiry Date (Grocery only)</label>
+                    <input type="date" id="product-expiry">
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-success">✓ Add Product</button>
+                    <button type="button" class="btn-cancel" onclick="toggleAddForm()">✕ Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Products List -->
+        <section class="products-section">
+            <h2>Products Inventory</h2>
+            <ul id="product-list" class="product-list"></ul>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Product Inventory System | Built with JavaScript OOP</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
